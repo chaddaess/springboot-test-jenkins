@@ -40,6 +40,28 @@
 			<version>8.0.33</version> <!-- For MySQL 8.x (recommended) -->
 		</dependency>
 
+		<!-- VULNERABLE DEPENDENCIES FOR SIMULATION -->
+		<!-- Jackson with known vulnerabilities -->
+		<dependency>
+			<groupId>com.fasterxml.jackson.core</groupId>
+			<artifactId>jackson-databind</artifactId>
+			<version>2.9.8</version> <!-- Vulnerable version with CVE-2019-12086, CVE-2019-12384, etc. -->
+		</dependency>
+		
+		<!-- Apache Commons Text with known vulnerability -->
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-text</artifactId>
+			<version>1.9</version> <!-- Vulnerable to CVE-2022-42889 (Text4Shell) -->
+		</dependency>
+		
+		<!-- Log4j with known vulnerabilities -->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>2.14.1</version> <!-- Vulnerable to CVE-2021-44228 (Log4Shell) -->
+		</dependency>
+
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
@@ -60,6 +82,28 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<!-- OWASP Dependency-Check Plugin for SCA -->
+			<plugin>
+				<groupId>org.owasp</groupId>
+				<artifactId>dependency-check-maven</artifactId>
+				<version>10.0.4</version>
+				<configuration>
+					<format>ALL</format>
+					<outputDirectory>${project.build.directory}/dependency-check-report</outputDirectory>
+					<autoUpdate>false</autoUpdate>
+					<failBuildOnCVSS>0</failBuildOnCVSS>
+					<suppressionFiles>
+						<!-- Optional: Add suppression file if needed -->
+					</suppressionFiles>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>check</goal>
+						</goals>
+					</execution>
+				</executions>
 			</plugin>
 		</plugins>
 	</build>
